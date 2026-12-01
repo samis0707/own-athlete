@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+import sys
 
 import uvicorn
 from mcp.server.auth.settings import AuthSettings, ClientRegistrationOptions, RevocationOptions
@@ -64,14 +65,18 @@ def build_app(settings: Settings) -> Starlette:
 
 
 def main() -> None:
+    # Log to stdout: Railway marks everything on stderr as an error.
     logging.basicConfig(
         level=os.getenv("LOG_LEVEL", "INFO"),
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+        stream=sys.stdout,
     )
     settings = load_settings()
     logging.getLogger(__name__).info("Public URL: %s  MCP endpoint: %s", settings.public_url, settings.mcp_url)
     app = build_app(settings)
-    uvicorn.run(app, host="0.0.0.0", port=settings.port, proxy_headers=True, forwarded_allow_ips="*")
+    uvicorn.run(
+        app, host="0.0.0.0", port=settings.port, proxy_headers=True, forwarded_allow_ips="*", log_config=None
+    )
 
 
 if __name__ == "__main__":
