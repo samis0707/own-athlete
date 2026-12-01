@@ -1,0 +1,12 @@
+[project]
+name = "own-athlete"
+version = "0.1.0"
+description = "Self-hosted Garmin Connect MCP server for Claude"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
